@@ -2,6 +2,19 @@
 
 ## key / value
 
+auth_basic:
+  -values: string | off;
+  -context:  http, server, location, limit_except
+
+auth_basic_user_file: 
+  - values: file
+  - context:  http, server, location, limit_except
+
+auth_request 
+  - values uri | off
+  - context: http, server, location
+
+
 accept_mutex
  - values: on | off
  - context: events
@@ -13,6 +26,22 @@ accept_mutex_delay
 daemon
   - values: on | off
   - context: main
+
+add_before_body: 
+  - values: uri
+  - context: http, server, location
+
+add_after_body: 
+  - values: uri
+  - context: http, server, location
+
+allow:
+  - values: address (ipv4/ipv6) | CIDR | unix | all
+  - context: http, server, location, limit_except
+
+deny:
+  - values: address (ipv4/ipv6) | CIDR | unix | all
+  - context: http, server, location, limit_except
 
 debug_connection:
   - values: address (ipv4/ipv6) | CIDR | unix
@@ -90,7 +119,73 @@ working_directory:
   - values: directory
   - context: main
 
+xml_entities:
+  - values: path
+  - context: http, server, location
+
+xslt_last_modified:
+  - values: on | off
+  - context: http, server, location
+
+autoindex:
+  - values: on | off
+  - context: http, server, location
+
+autoindex_exact_size: 
+  - values: on | off
+  - context: http, server, location
+
+autoindex_format:
+  - values: html | xml | json | jsonp
+  - context: http, server, location
+
+autoindex_localtime:
+  - values: on | off
+  - context: http, server, location
+
+ancient_browser_value
+  - values: string
+  - context: http, server, location
+
+modern_browser_value
+  - values: string
+  - context: http, server, location
+
+charset:
+  - values: charset | off
+  - context: http, server, location, if in location
+
+override_charset: 
+  - value: on | off
+  - context: http, server, location, if in location
+
+source_charset:
+  - values: charset
+  - context: http, server, location, if in location
+
 ## key / values
+
+av_access:
+  - values: users:permissions ...;
+  - context: http, server, location
+
+charset_map: 
+  values: charset1 charset2 ...
+  context: http
+
+charset_types: 
+  - values: mime-type
+  - context: http, server, location
+
+modern_browser: 
+  - values: browser version | unlisted
+  - context: http, server, location
+
+
+ancient_browser
+  - values: string ...
+  - context: http, server, location
+
 error_log:
   - values: file | stderr | syslog:server=address[,parameter=value] | memory:size [debug | info | notice | warn | error | crit | alert | emerg]
   - context: main, http, stream, server, location
@@ -103,10 +198,33 @@ worker_cpu_affinity
   - values: cpumask (10001 1001 2200)
   - context: main
 
-## keys / value
+xslt_types:
+  - values: mime-type
+  - context: http, server, location
+
+addition_types: 
+  - values: mime-type
+  - context: http, server, location
+
+
+## key / key / value
+
+xslt_param:
+  - values: param value
+  - context: http, server, location
+
+xslt_string_param:
+  - values: param value
+  - context: http, server, location
+
+auth_request_set 
+  - values: variable value
+  - context: http, server, location
 
 ## key / key / values
+
 thread_pool:
   - syntax: name threads=number [max_queue=number]
   - context: main
   - comment: name is the key, threads and max_queue are the values
+
