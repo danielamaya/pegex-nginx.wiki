@@ -1,6 +1,36 @@
 # Nginx Directives
 
+## Boolean:
+
+empty_gif:
+  - context: location
+
+f4f:
+  - context: location
+
+
 ## key / value
+
+fastcgi_cache_revalidate: 
+  - values: on | off
+  - context: http, server, location
+   
+fastcgi_bind:
+  - values: address | off
+  - context:  http, server, location
+
+fastcgi_buffer_size 
+  - values: size
+  - context: http, server, location
+
+fastcgi_buffering: 
+  - values: on | off
+  - context: http, server, location
+
+
+f4f_buffer_size:
+  - values: size
+  - context: http, server, location
 
 auth_basic:
   -values: string | off;
@@ -163,9 +193,74 @@ source_charset:
   - values: charset
   - context: http, server, location, if in location
 
+create_full_put_path: 
+  - values: on | off
+  - context: http, server, location
+
+min_delete_depth: 
+  - values: number
+  - context: http, server, location
+
+fastcgi_busy_buffers_size: 
+  - values: size
+  - context: http, server, location
+
+fastcgi_cache:
+  - values: zone | off
+  - context: http, server, location
+
+fastcgi_cache_key
+  - values: string
+  - context: http, server, location
+
+fastcgi_cache_lock: 
+  - values: on | off
+  - context: http, server, location
+
+fastcgi_cache_lock_age
+  - values: time
+  - context: http, server, location
+
+fastcgi_cache_lock_timeout
+  - values: time
+  - context: http, server, location
+
+fastcgi_cache_min_uses: 
+  - values: number
+  - context: http, server, location
+
 ## key / values
 
-av_access:
+fastcgi_cache_use_stale:
+  - values: error | timeout | invalid_header | updating | http_500 | http_503 | http_403 | http_404 | off;
+  - context:  http, server, location
+
+fastcgi_cache_valid: 
+  - values: [code ...] time;
+  - context: http, server, location
+
+fastcgi_cache_methods: 
+  - values: GET | HEAD | POST ...
+  - context: http, server, location
+
+fastcgi_cache_bypass: 
+  - values: string ...
+  - context: http, server, location
+
+fastcgi_buffers: 
+  - values: number size
+  - context: http, server, location
+
+
+dav_methods:
+  - values: off | method ...
+  - context: http, server, location
+
+fastcgi_cache_purge: 
+  - values: string ...
+  - context: http, server, location
+
+dav_access:
   - values: users:permissions ...;
   - context: http, server, location
 
@@ -228,3 +323,7 @@ thread_pool:
   - context: main
   - comment: name is the key, threads and max_queue are the values
 
+## key / value, key / value
+fastcgi_cache_path: 
+  values: path [levels=levels] [use_temp_path=on|off] keys_zone=name:size [inactive=time] [max_size=size] [loader_files=number] [loader_sleep=time] [loader_threshold=time]
+  context: http
