@@ -1,6 +1,15 @@
 # Nginx Directives
 
+## Blocks
+
+geo:
+  - syntax geo [$address] $variable { ... }
+  - context: http
+
 ## Boolean:
+
+flv
+  - context: location
 
 empty_gif:
   - context: location
@@ -11,10 +20,111 @@ f4f:
 
 ## key / value
 
+geoip_country:
+  - values: file
+  - context: http
+
+geoip_city
+  - values: file
+  - context: http
+
+geoip_org
+  - values: file
+  - context: http
+
+geoip_proxy: 
+  - values: address | CIDR;
+  - context:  http
+
+geoip_proxy_recursive
+  - values: on | off
+  - context: http
+
+fastcgi_read_timeout
+  - values: time
+  - context: http, server, location
+
+fastcgi_pass_request_body: 
+  - values: on | off
+  - context: http, server, location
+
+fastcgi_pass_request_headers 
+  - values: on | off
+  - context:  http, server, location
+
+fastcgi_request_buffering:
+  - values: on | off
+  - context:  http, server, location
+
+fastcgi_send_lowat 
+  - values: size
+  - context:  http, server, location
+
+fastcgi_send_timeout
+  - values: time
+  - context:  http, server, location
+
+fastcgi_split_path_info:
+  - values: regex;
+  - context: location
+
+fastcgi_store: 
+  - values: on | off | string
+  - context:  http, server, location
+
+
+fastcgi_pass
+  - values: address
+  - context:  location, if in location
+
+fastcgi_pass_header 
+  - values: field
+  - context:  http, server, location
+
+fastcgi_catch_stderr 
+  - values: string
+  - context: http, server, location
+
+fastcgi_connect_timeout
+  - values: time
+  - context: http, server, location
+
 fastcgi_cache_revalidate: 
   - values: on | off
   - context: http, server, location
-   
+
+fastcgi_force_ranges
+  - values: on | off;
+  - context:  http, server, location
+
+fastcgi_hide_header:
+  - values: field;
+  - context:  http, server, location
+
+fastcgi_ignore_client_abort: 
+  - values: on | off
+  - context: http, server, location
+
+fastcgi_index
+  - values: name
+  - context: http, server, location
+ 
+fastcgi_intercept_errors: 
+  - values: on | off
+  - context: http, server, location
+
+fastcgi_keep_conn: 
+  - values: on | off
+  - context: http, server, location
+
+fastcgi_limit_rate 
+  - values: rate
+  - context: http, server, location
+
+fastcgi_max_temp_file_size
+  - values: size
+  - context: http, server, location
+
 fastcgi_bind:
   - values: address | off
   - context:  http, server, location
@@ -229,7 +339,30 @@ fastcgi_cache_min_uses:
   - values: number
   - context: http, server, location
 
+fastcgi_next_upstream_timeout
+  - values: time
+  - context: http, server, location
+
+fastcgi_next_upstream_tries: 
+  - values: number
+  - context:  http, server, location
+
 ## key / values
+
+fastcgi_store_access:
+  - values: users:permissions ...;
+  - context:  http, server, location
+
+fastcgi_temp_file_write_size size;
+
+
+fastcgi_no_cache 
+  - values: string ...
+  - context:  http, server, location
+
+fastcgi_next_upstream: 
+  - values: error | timeout | invalid_header | http_500 | http_503 | http_403 | http_404 | off ...;
+  - context: http, server, location
 
 fastcgi_cache_use_stale:
   - values: error | timeout | invalid_header | updating | http_500 | http_503 | http_403 | http_404 | off;
@@ -304,6 +437,10 @@ addition_types:
 
 ## key / key / value
 
+fastcgi_param
+  - values: parameter value [if_not_empty]
+  - context: http, server, location
+
 xslt_param:
   - values: param value
   - context: http, server, location
@@ -317,6 +454,10 @@ auth_request_set
   - context: http, server, location
 
 ## key / key / values
+
+fastcgi_temp_path: 
+  - values: path [level1 [level2 [level3]]];
+  - context:  http, server, location
 
 thread_pool:
   - syntax: name threads=number [max_queue=number]
